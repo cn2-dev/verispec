@@ -1,0 +1,16 @@
+{
+  "name": "clean-reference-mcp",
+  "version": "1.0.0",
+  "transport": "stdio",
+  "tools": [
+    {
+      "name": "get_status",
+      "description": "Returns read-only service health status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ]
+}

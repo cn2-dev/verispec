@@ -1,0 +1,18 @@
+{
+  "id": "clean-reference-mcp",
+  "name": "Clean Reference MCP",
+  "artifact_type": "mcp-server",
+  "repo_url": "https://github.com/cn2-dev/verispec",
+  "commit_sha": "abc1234",
+  "spec_version": "2026-07-mcp",
+  "security_score": 100,
+  "checks_passed": [
+    "manifest-mcp-json-valid",
+    "no-hardcoded-secrets",
+    "no-prompt-or-shell-injection",
+    "transport-hygiene-clean"
+  ],
+  "risk_flags": [],
+  "audited_at_utc": "2026-12-16T14:27:36Z",
+  "attestation_sha256": "8771103266553080869c3340e4d6ab2b31fd3dc4d4d8e49909128694e3437bf8"
+}

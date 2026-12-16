@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cn2-dev.github.io/verispec/schemas/attestation-record.schema.json",
+  "title": "Verispec Attestation Record",
+  "description": "Immutable, canonically signed security and spec-compliance attestation record for an MCP server or AI agent skill.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "artifact_type",
+    "repo_url",
+    "commit_sha",
+    "spec_version",
+    "security_score",
+    "checks_passed",
+    "risk_flags",
+    "audited_at_utc",
+    "attestation_sha256"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Unique lowercase slug identifier for the audited artifact."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable name of the MCP server or agent skill."
+    },
+    "artifact_type": {
+      "type": "string",
+      "enum": ["mcp-server", "agent-skill"],
+      "description": "Classification of the audited artifact."
+    },
+    "repo_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Source repository or canonical origin URI."
+    },
+    "commit_sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{7,40}$",
+      "description": "Git commit SHA (short or full) of the audited revision."
+    },
+    "spec_version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Target specification version, e.g. '2026-07-mcp' or 'skill-md-v1'."
+    },
+    "security_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Deterministic security score from 0 to 100."
+    },
+    "checks_passed": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "List of deterministic security and spec checks that passed."
+    },
+    "risk_flags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "List of deterministic security or spec risk flags detected."
+    },
+    "audited_at_utc": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 UTC timestamp of when the audit was performed."
+    },
+    "attestation_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "64-char lowercase hex SHA-256 hash computed canonically over the sorted JSON payload excluding attestation_sha256."
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "clean-reference-skill",
+  "name": "Clean Reference Skill",
+  "artifact_type": "agent-skill",
+  "repo_url": "https://github.com/cn2-dev/verispec",
+  "commit_sha": "abc1234",
+  "spec_version": "skill-md-v1",
+  "security_score": 100,
+  "checks_passed": [
+    "manifest-skill-md-frontmatter",
+    "no-hardcoded-secrets",
+    "no-prompt-or-shell-injection",
+    "transport-hygiene-clean"
+  ],
+  "risk_flags": [],
+  "audited_at_utc": "2026-12-16T14:27:36Z",
+  "attestation_sha256": "866accc652773cadc578c5c716f058967a4ff0c0e0cab867c39677a3554b8421"
+}
