@@ -75,6 +75,39 @@ def build_registry(
         )
 
     (dist_path / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
+
+    # Generate static HTML index
+    rows = "\n".join(
+        f"<tr><td>{rec['name']}</td><td>{rec['artifact_type']}</td>"
+        f"<td>{rec['security_score']}/100</td><td><code>{rec['attestation_sha256'][:12]}...</code></td></tr>"
+        for rec in verified_records
+    )
+    index_html = (
+        "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\">"
+        "<title>verispec Registry</title></head>\n<body>\n"
+        f"<h1>verispec Verified Registry ({total} artifacts, avg {avg_score}/100)</h1>\n"
+        "<table><thead><tr><th>Name</th><th>Type</th><th>Score</th><th>SHA-256</th></tr></thead>\n"
+        f"<tbody>\n{rows}\n</tbody></table>\n</body>\n</html>\n"
+    )
+    (dist_path / "index.html").write_text(index_html, encoding="utf-8")
+
+    # Generate SVG badges
+    badges_dir = dist_path / "badges"
+    badges_dir.mkdir(parents=True, exist_ok=True)
+    for rec in verified_records:
+        score = rec["security_score"]
+        color = "#2ea44f" if score >= 80 else ("#d29922" if score >= 50 else "#cf222e")
+        svg = (
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="140" height="20" role="img" '
+            f'aria-label="verispec: {score}/100">'
+            f'<rect width="80" height="20" fill="#555"/>'
+            f'<rect x="80" width="60" height="20" fill="{color}"/>'
+            f'<text x="40" y="14" fill="#fff" font-family="sans-serif" font-size="11" text-anchor="middle">verispec</text>'
+            f'<text x="110" y="14" fill="#fff" font-family="sans-serif" font-size="11" text-anchor="middle">{score}/100</text>'
+            f'</svg>\n'
+        )
+        (badges_dir / f"{rec['id']}.svg").write_text(svg, encoding="utf-8")
+
     return registry_payload
 
 
