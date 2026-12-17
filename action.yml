@@ -1,0 +1,44 @@
+name: Verispec Security Audit
+description: 'Run Verispec audit and publish registry'
+inputs:
+  repo-url:
+    description: 'Repository URL to audit'
+    required: false
+  commit-sha:
+    description: 'Commit SHA to audit'
+    required: false
+    default: 'HEAD'
+  spec-version:
+    description: 'Spec version'
+    required: false
+    default: '2026-07-mcp'
+  artifact-id:
+    description: 'Slug ID for the artifact'
+    required: true
+  artifact-name:
+    description: 'Human readable name'
+    required: true
+  artifact-type:
+    description: 'mcp-server or agent-skill'
+    required: true
+  output-dir:
+    description: 'Directory to write records'
+    required: false
+    default: 'registry/records'
+steps:
+  - uses: actions/checkout@v4
+  - uses: actions/setup-python@v5
+    with:
+      python-version: '3.11'
+  - name: Run audit
+    run: |
+      python -m core.auditor ${{ inputs.artifact-id }} \
+        --id ${{ inputs.artifact-id }} \
+        --name "${{ inputs.artifact-name }}" \
+        --type ${{ inputs.artifact-type }} \
+        --repo-url ${{ inputs.repo-url }} \
+        --commit-sha ${{ inputs.commit-sha }} \
+        --spec-version ${{ inputs.spec-version }} \
+        --output-dir ${{ inputs.output-dir }}
+  - name: Build registry
+    run: python -m core.build_registry

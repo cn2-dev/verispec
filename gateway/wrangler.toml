@@ -1,0 +1,10 @@
+name = "verispec-gateway"
+main = "worker.js"
+compatibility_date = "2024-09-01"
+
+[[triggers]]
+type = "http"
+local = false
+
+[vars]
+VERISPEC_API_KEY = "super-secret-key"
