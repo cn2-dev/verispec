@@ -1,37 +1,18 @@
 [
   {
-    "id": "modelcontextprotocol-servers",
-    "repo_url": "https://github.com/modelcontextprotocol/servers",
-    "commit_sha": "HEAD",
-    "name": "Model Context Protocol Servers",
-    "artifact_type": "mcp-server"
-  },
-  {
-    "id": "pydantic-ai-agents",
-    "repo_url": "https://github.com/pydantic-ai/agents",
-    "commit_sha": "HEAD",
-    "name": "Pydantic AI Agents",
-    "artifact_type": "agent-skill"
-  },
-  {
-    "id": "openai-openai-agents",
-    "repo_url": "https://github.com/openai/openai-agents",
-    "commit_sha": "HEAD",
-    "name": "OpenAI Agents",
-    "artifact_type": "agent-skill"
-  },
-  {
-    "id": "microsoft-mcp",
-    "repo_url": "https://github.com/microsoft/mcp",
-    "commit_sha": "HEAD",
-    "name": "Microsoft MCP",
-    "artifact_type": "mcp-server"
-  },
-  {
-    "id": "cn2-dev-verispec",
+    "id": "clean-reference-mcp",
+    "local_path": "examples/clean-mcp-server",
     "repo_url": "https://github.com/cn2-dev/verispec",
     "commit_sha": "HEAD",
-    "name": "Verispec",
+    "name": "Clean Reference MCP Server",
     "artifact_type": "mcp-server"
+  },
+  {
+    "id": "clean-reference-skill",
+    "local_path": "examples/clean-agent-skill",
+    "repo_url": "https://github.com/cn2-dev/verispec",
+    "commit_sha": "HEAD",
+    "name": "Clean Reference Agent Skill",
+    "artifact_type": "agent-skill"
   }
 ]

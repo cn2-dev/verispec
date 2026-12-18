@@ -1,0 +1,25 @@
+{
+  "id": "cn2-dev-verispec",
+  "name": "Verispec",
+  "artifact_type": "mcp-server",
+  "repo_url": "https://github.com/cn2-dev/verispec",
+  "commit_sha": "HEAD",
+  "spec_version": "2026-07-mcp",
+  "security_score": 0,
+  "checks_passed": [
+    "manifest-mcp-json-valid"
+  ],
+  "risk_flags": [
+    "hardcoded-api-secret",
+    "hardcoded-openai-key",
+    "covert-exfiltration-url",
+    "prompt-injection-override",
+    "shell-injection-curl-pipe-bash",
+    "shell-injection-eval",
+    "shell-injection-os-system",
+    "insecure-nonlocal-http",
+    "unauthenticated-wildcard-bind"
+  ],
+  "audited_at_utc": "2026-12-18T07:11:25Z",
+  "attestation_sha256": "15a68913fd1b0d624b69b7a6cc2f5deef2a413c1740db8edcbcd168c9f08cbe1"
+}
