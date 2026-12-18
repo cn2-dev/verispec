@@ -1,0 +1,26 @@
+{
+  "id": "stripe-agent-toolkit",
+  "name": "Stripe Agent Toolkit",
+  "artifact_type": "agent-skill",
+  "repo_url": "https://github.com/stripe/agent-toolkit",
+  "commit_sha": "HEAD",
+  "spec_version": "2026-07-mcp",
+  "security_score": 100,
+  "trust_tier": "PLATINUM",
+  "severity_counts": {
+    "CRITICAL": 0,
+    "HIGH": 0,
+    "MEDIUM": 0,
+    "LOW": 0
+  },
+  "checks_passed": [
+    "manifest-skill-md-frontmatter",
+    "dependency-hygiene-clean",
+    "no-hardcoded-secrets",
+    "no-prompt-or-shell-injection"
+  ],
+  "risk_flags": [],
+  "findings": [],
+  "audited_at_utc": "2026-12-18T11:25:07Z",
+  "attestation_sha256": "d5a9e44ff1b451e33fb9b90f057bdfd6a53eee471ac4f37d3fa3e81f3d82d708"
+}

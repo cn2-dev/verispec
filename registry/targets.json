@@ -14,5 +14,12 @@
     "commit_sha": "HEAD",
     "name": "Clean Reference Agent Skill",
     "artifact_type": "agent-skill"
+  },
+  {
+    "id": "modelcontextprotocol-servers",
+    "repo_url": "https://github.com/modelcontextprotocol/servers",
+    "commit_sha": "HEAD",
+    "name": "Model Context Protocol Official Servers",
+    "artifact_type": "mcp-server"
   }
 ]

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "verispec"
+version = "2.0.0"
+description = "Deterministic Security Verification, Spec Compliance Harness & Signed Registry for MCP Servers and AI Agent Skills."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.scripts]
+verispec = "core.auditor:main"
+verispec-registry = "core.build_registry:main"
+verispec-ingest = "core.ingest:run_ingestion"
+
+[tool.setuptools.packages.find]
+include = ["core*", "registry*"]

@@ -1,0 +1,325 @@
+{
+  "id": "vercel-ai-sdk",
+  "name": "Vercel AI SDK",
+  "artifact_type": "agent-skill",
+  "repo_url": "https://github.com/vercel/ai",
+  "commit_sha": "HEAD",
+  "spec_version": "2026-07-mcp",
+  "security_score": 0,
+  "trust_tier": "UNTRUSTED",
+  "severity_counts": {
+    "CRITICAL": 1,
+    "HIGH": 30,
+    "MEDIUM": 11,
+    "LOW": 0
+  },
+  "checks_passed": [
+    "manifest-skill-md-frontmatter",
+    "dependency-hygiene-clean",
+    "no-prompt-or-shell-injection"
+  ],
+  "risk_flags": [
+    "hardcoded-api-secret",
+    "hardcoded-bearer-token",
+    "hardcoded-openai-key",
+    "hardcoded-private-key"
+  ],
+  "findings": [
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "examples\\ai-functions\\README.md",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "examples\\ai-functions\\src\\decide\\typesafe-ai\\environment-base-url.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "examples\\express\\README.md",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "examples\\fastify\\README.md",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "examples\\hono\\README.md",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "examples\\mcp\\README.md",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "examples\\nest\\README.md",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "examples\\node-http-server\\README.md",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-bearer-token",
+      "severity": "MEDIUM",
+      "file": "packages\\amazon-bedrock\\src\\amazon-bedrock-sigv4-fetch.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-bearer-token'."
+    },
+    {
+      "rule_id": "hardcoded-bearer-token",
+      "severity": "MEDIUM",
+      "file": "packages\\gateway\\src\\gateway-provider.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-bearer-token'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "packages\\gateway\\src\\gateway-provider.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-bearer-token",
+      "severity": "MEDIUM",
+      "file": "packages\\google\\src\\interactions\\google-interactions-language-model.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-bearer-token'."
+    },
+    {
+      "rule_id": "hardcoded-private-key",
+      "severity": "CRITICAL",
+      "file": "packages\\google-vertex\\src\\edge\\google-vertex-auth-edge.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-private-key'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "packages\\harness\\src\\agent\\v2\\internal\\resolve-authentication.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "packages\\harness\\src\\utils\\credential-forwarding.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "packages\\harness\\src\\utils\\sandbox-credential-brokering.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-bearer-token",
+      "severity": "MEDIUM",
+      "file": "packages\\harness\\src\\v1\\harness-v1-network-sandbox-session.test-d.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-bearer-token'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "packages\\harness-acp\\src\\acp-auth.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-bearer-token",
+      "severity": "MEDIUM",
+      "file": "packages\\harness-acp\\src\\acp-harness.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-bearer-token'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "packages\\harness-acp\\src\\acp-harness.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "packages\\harness-acp\\src\\v1\\acp-v1-settings.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "packages\\harness-acp\\src\\v1\\bridge\\acp-v1-bridge-environment.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "packages\\harness-claude-code\\src\\claude-code-drive.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "packages\\harness-claude-code\\src\\claude-code-process.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "packages\\harness-cline\\src\\cline-auth.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-bearer-token",
+      "severity": "MEDIUM",
+      "file": "packages\\harness-codex\\src\\codex-auth.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-bearer-token'."
+    },
+    {
+      "rule_id": "hardcoded-bearer-token",
+      "severity": "MEDIUM",
+      "file": "packages\\harness-cursor\\src\\cursor-harness.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-bearer-token'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "packages\\harness-cursor\\src\\cursor-harness.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-bearer-token",
+      "severity": "MEDIUM",
+      "file": "packages\\harness-deepagents\\src\\deepagents-auth.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-bearer-token'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "packages\\harness-deepagents\\src\\deepagents-auth.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "packages\\harness-deepagents\\src\\deepagents-harness.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "packages\\harness-fx\\src\\fx-auth.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "packages\\harness-fx\\src\\fx-harness.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "packages\\harness-github-copilot\\src\\github-copilot-harness.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-bearer-token",
+      "severity": "MEDIUM",
+      "file": "packages\\harness-grok-build\\src\\grok-build-harness.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-bearer-token'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "packages\\harness-grok-build\\src\\grok-build-harness.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "packages\\harness-opencode\\src\\opencode-drive.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "packages\\harness-pi\\src\\pi-harness.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-bearer-token",
+      "severity": "MEDIUM",
+      "file": "packages\\mcp\\src\\tool\\mcp-http-transport.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-bearer-token'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "packages\\mcp\\src\\tool\\mcp-http-transport.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-openai-key",
+      "severity": "HIGH",
+      "file": "packages\\openai\\src\\responses\\__fixtures__\\openai-compaction.1.json",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-openai-key'."
+    },
+    {
+      "rule_id": "hardcoded-bearer-token",
+      "severity": "MEDIUM",
+      "file": "packages\\sandbox-vercel\\src\\vercel-sandbox.test.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-bearer-token'."
+    }
+  ],
+  "audited_at_utc": "2026-12-18T11:31:27Z",
+  "attestation_sha256": "dd911077a9dd2010807894431b542ba0cae2d75df834d11eec34fd5771382a4d"
+}

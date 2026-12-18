@@ -1,0 +1,57 @@
+{
+  "id": "cloudflare-mcp-server-cloudflare",
+  "name": "Cloudflare MCP Server",
+  "artifact_type": "mcp-server",
+  "repo_url": "https://github.com/cloudflare/mcp-server-cloudflare",
+  "commit_sha": "HEAD",
+  "spec_version": "2026-07-mcp",
+  "security_score": 40,
+  "trust_tier": "UNTRUSTED",
+  "severity_counts": {
+    "CRITICAL": 0,
+    "HIGH": 2,
+    "MEDIUM": 2,
+    "LOW": 0
+  },
+  "checks_passed": [
+    "manifest-package-metadata-present",
+    "dependency-hygiene-clean",
+    "no-prompt-or-shell-injection"
+  ],
+  "risk_flags": [
+    "hardcoded-api-secret",
+    "hardcoded-bearer-token"
+  ],
+  "findings": [
+    {
+      "rule_id": "hardcoded-bearer-token",
+      "severity": "MEDIUM",
+      "file": "apps\\demo-day\\frontend\\script.js",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-bearer-token'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "packages\\mcp-common\\src\\cloudflare-auth.spec.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "packages\\mcp-common\\src\\cloudflare-oauth-handler.spec.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-bearer-token",
+      "severity": "MEDIUM",
+      "file": "packages\\mcp-common\\src\\oauth-router.spec.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-bearer-token'."
+    }
+  ],
+  "audited_at_utc": "2026-12-18T11:24:33Z",
+  "attestation_sha256": "a42bc869a149a011af30422bb0ded4858bb4836809ab4a48b5ec020e578b7a5b"
+}

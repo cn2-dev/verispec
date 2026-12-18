@@ -1,0 +1,337 @@
+{
+  "id": "langchain-ai-mcp",
+  "name": "LangChain AI Ecosystem",
+  "artifact_type": "agent-skill",
+  "repo_url": "https://github.com/langchain-ai/langchain",
+  "commit_sha": "HEAD",
+  "spec_version": "2026-07-mcp",
+  "security_score": 0,
+  "trust_tier": "UNTRUSTED",
+  "severity_counts": {
+    "CRITICAL": 6,
+    "HIGH": 36,
+    "MEDIUM": 1,
+    "LOW": 0
+  },
+  "checks_passed": [
+    "dependency-hygiene-clean"
+  ],
+  "risk_flags": [
+    "covert-exfiltration-url",
+    "hardcoded-api-secret",
+    "hardcoded-bearer-token",
+    "hardcoded-openai-key",
+    "missing-skill-md",
+    "prompt-injection-override",
+    "python-shell-injection-risk",
+    "python-unsafe-__import__",
+    "python-unsafe-compile",
+    "python-unsafe-eval",
+    "python-unsafe-pickle"
+  ],
+  "findings": [
+    {
+      "rule_id": "missing-skill-md",
+      "severity": "HIGH",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Missing required SKILL.md manifest for agent skill."
+    },
+    {
+      "rule_id": "python-unsafe-compile",
+      "severity": "HIGH",
+      "file": "libs\\core\\langchain_core\\output_parsers\\xml.py",
+      "line": 75,
+      "message": "Use of dangerous built-in 'compile' detected via AST analysis."
+    },
+    {
+      "rule_id": "python-unsafe-compile",
+      "severity": "HIGH",
+      "file": "libs\\core\\langchain_core\\output_parsers\\xml.py",
+      "line": 174,
+      "message": "Use of dangerous built-in 'compile' detected via AST analysis."
+    },
+    {
+      "rule_id": "python-unsafe-compile",
+      "severity": "HIGH",
+      "file": "libs\\core\\langchain_core\\runnables\\graph_mermaid.py",
+      "line": 479,
+      "message": "Use of dangerous built-in 'compile' detected via AST analysis."
+    },
+    {
+      "rule_id": "python-shell-injection-risk",
+      "severity": "CRITICAL",
+      "file": "libs\\core\\langchain_core\\sys_info.py",
+      "line": 75,
+      "message": "Potential command/shell injection in 'system' with shell=True or OS command wrapper."
+    },
+    {
+      "rule_id": "python-unsafe-compile",
+      "severity": "HIGH",
+      "file": "libs\\core\\langchain_core\\utils\\json.py",
+      "line": 153,
+      "message": "Use of dangerous built-in 'compile' detected via AST analysis."
+    },
+    {
+      "rule_id": "covert-exfiltration-url",
+      "severity": "CRITICAL",
+      "file": "libs\\core\\tests\\unit_tests\\test_ssrf_protection.py",
+      "line": 1,
+      "message": "Matched injection/exfiltration pattern 'covert-exfiltration-url'."
+    },
+    {
+      "rule_id": "python-unsafe-pickle",
+      "severity": "CRITICAL",
+      "file": "libs\\core\\tests\\unit_tests\\test_tools.py",
+      "line": 4742,
+      "message": "Use of unsafe 'pickle.loads' detected."
+    },
+    {
+      "rule_id": "python-unsafe-pickle",
+      "severity": "CRITICAL",
+      "file": "libs\\core\\tests\\unit_tests\\test_tools.py",
+      "line": 4745,
+      "message": "Use of unsafe 'pickle.loads' detected."
+    },
+    {
+      "rule_id": "python-unsafe-compile",
+      "severity": "HIGH",
+      "file": "libs\\langchain\\langchain_classic\\agents\\chat\\output_parser.py",
+      "line": 20,
+      "message": "Use of dangerous built-in 'compile' detected via AST analysis."
+    },
+    {
+      "rule_id": "python-unsafe-compile",
+      "severity": "HIGH",
+      "file": "libs\\langchain\\langchain_classic\\agents\\output_parsers\\react_json_single_input.py",
+      "line": 46,
+      "message": "Use of dangerous built-in 'compile' detected via AST analysis."
+    },
+    {
+      "rule_id": "python-unsafe-compile",
+      "severity": "HIGH",
+      "file": "libs\\langchain\\langchain_classic\\agents\\structured_chat\\output_parser.py",
+      "line": 27,
+      "message": "Use of dangerous built-in 'compile' detected via AST analysis."
+    },
+    {
+      "rule_id": "python-unsafe-compile",
+      "severity": "HIGH",
+      "file": "libs\\langchain\\langchain_classic\\evaluation\\comparison\\eval_chain.py",
+      "line": 32,
+      "message": "Use of dangerous built-in 'compile' detected via AST analysis."
+    },
+    {
+      "rule_id": "python-unsafe-compile",
+      "severity": "HIGH",
+      "file": "libs\\langchain\\langchain_classic\\evaluation\\scoring\\eval_chain.py",
+      "line": 33,
+      "message": "Use of dangerous built-in 'compile' detected via AST analysis."
+    },
+    {
+      "rule_id": "python-unsafe-compile",
+      "severity": "HIGH",
+      "file": "libs\\langchain\\langchain_classic\\output_parsers\\yaml.py",
+      "line": 23,
+      "message": "Use of dangerous built-in 'compile' detected via AST analysis."
+    },
+    {
+      "rule_id": "python-unsafe-compile",
+      "severity": "HIGH",
+      "file": "libs\\langchain\\langchain_classic\\smith\\evaluation\\runner_utils.py",
+      "line": 76,
+      "message": "Use of dangerous built-in 'compile' detected via AST analysis."
+    },
+    {
+      "rule_id": "prompt-injection-override",
+      "severity": "HIGH",
+      "file": "libs\\langchain\\tests\\mock_servers\\robot\\server.py",
+      "line": 1,
+      "message": "Matched injection/exfiltration pattern 'prompt-injection-override'."
+    },
+    {
+      "rule_id": "python-unsafe-compile",
+      "severity": "HIGH",
+      "file": "libs\\langchain\\tests\\unit_tests\\callbacks\\test_file.py",
+      "line": 43,
+      "message": "Use of dangerous built-in 'compile' detected via AST analysis."
+    },
+    {
+      "rule_id": "prompt-injection-override",
+      "severity": "HIGH",
+      "file": "libs\\langchain\\tests\\unit_tests\\examples\\test_specs\\robot\\apispec.yaml",
+      "line": 1,
+      "message": "Matched injection/exfiltration pattern 'prompt-injection-override'."
+    },
+    {
+      "rule_id": "prompt-injection-override",
+      "severity": "HIGH",
+      "file": "libs\\langchain\\tests\\unit_tests\\examples\\test_specs\\robot_openapi.yaml",
+      "line": 1,
+      "message": "Matched injection/exfiltration pattern 'prompt-injection-override'."
+    },
+    {
+      "rule_id": "python-unsafe-compile",
+      "severity": "HIGH",
+      "file": "libs\\langchain_v1\\langchain\\agents\\factory.py",
+      "line": 1937,
+      "message": "Use of dangerous built-in 'compile' detected via AST analysis."
+    },
+    {
+      "rule_id": "python-unsafe-compile",
+      "severity": "HIGH",
+      "file": "libs\\langchain_v1\\langchain\\agents\\middleware\\_redaction.py",
+      "line": 374,
+      "message": "Use of dangerous built-in 'compile' detected via AST analysis."
+    },
+    {
+      "rule_id": "python-unsafe-compile",
+      "severity": "HIGH",
+      "file": "libs\\langchain_v1\\langchain\\agents\\middleware\\file_search.py",
+      "line": 92,
+      "message": "Use of dangerous built-in 'compile' detected via AST analysis."
+    },
+    {
+      "rule_id": "python-unsafe-compile",
+      "severity": "HIGH",
+      "file": "libs\\langchain_v1\\langchain\\agents\\middleware\\file_search.py",
+      "line": 237,
+      "message": "Use of dangerous built-in 'compile' detected via AST analysis."
+    },
+    {
+      "rule_id": "python-unsafe-compile",
+      "severity": "HIGH",
+      "file": "libs\\langchain_v1\\langchain\\agents\\middleware\\file_search.py",
+      "line": 361,
+      "message": "Use of dangerous built-in 'compile' detected via AST analysis."
+    },
+    {
+      "rule_id": "python-unsafe-compile",
+      "severity": "HIGH",
+      "file": "libs\\langchain_v1\\langchain\\agents\\middleware\\tool_search.py",
+      "line": 79,
+      "message": "Use of dangerous built-in 'compile' detected via AST analysis."
+    },
+    {
+      "rule_id": "hardcoded-openai-key",
+      "severity": "HIGH",
+      "file": "libs\\langchain_v1\\tests\\unit_tests\\agents\\middleware\\implementations\\test_pii.py",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-openai-key'."
+    },
+    {
+      "rule_id": "python-unsafe-eval",
+      "severity": "CRITICAL",
+      "file": "libs\\langchain_v1\\tests\\unit_tests\\agents\\middleware\\implementations\\test_tool_emulator.py",
+      "line": 48,
+      "message": "Use of dangerous built-in 'eval' detected via AST analysis."
+    },
+    {
+      "rule_id": "python-unsafe-compile",
+      "severity": "HIGH",
+      "file": "libs\\partners\\anthropic\\langchain_anthropic\\chat_models.py",
+      "line": 304,
+      "message": "Use of dangerous built-in 'compile' detected via AST analysis."
+    },
+    {
+      "rule_id": "python-unsafe-compile",
+      "severity": "HIGH",
+      "file": "libs\\partners\\anthropic\\langchain_anthropic\\middleware\\file_search.py",
+      "line": 73,
+      "message": "Use of dangerous built-in 'compile' detected via AST analysis."
+    },
+    {
+      "rule_id": "python-unsafe-compile",
+      "severity": "HIGH",
+      "file": "libs\\partners\\anthropic\\langchain_anthropic\\middleware\\file_search.py",
+      "line": 290,
+      "message": "Use of dangerous built-in 'compile' detected via AST analysis."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "libs\\partners\\anthropic\\tests\\unit_tests\\test_gateway_headers.py",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "libs\\partners\\deepseek\\tests\\unit_tests\\test_chat_models.py",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "libs\\partners\\fireworks\\tests\\unit_tests\\test_gateway_headers.py",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "libs\\partners\\groq\\tests\\unit_tests\\test_gateway_headers.py",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "python-unsafe-compile",
+      "severity": "HIGH",
+      "file": "libs\\partners\\mistralai\\langchain_mistralai\\chat_models.py",
+      "line": 100,
+      "message": "Use of dangerous built-in 'compile' detected via AST analysis."
+    },
+    {
+      "rule_id": "python-unsafe-compile",
+      "severity": "HIGH",
+      "file": "libs\\partners\\openai\\tests\\conftest.py",
+      "line": 39,
+      "message": "Use of dangerous built-in 'compile' detected via AST analysis."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "libs\\partners\\openai\\tests\\integration_tests\\chat_models\\conftest.py",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-bearer-token",
+      "severity": "MEDIUM",
+      "file": "libs\\partners\\openai\\tests\\unit_tests\\chat_models\\test_base.py",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-bearer-token'."
+    },
+    {
+      "rule_id": "python-unsafe-__import__",
+      "severity": "HIGH",
+      "file": "libs\\partners\\openai\\tests\\unit_tests\\chat_models\\test_client_utils.py",
+      "line": 38,
+      "message": "Use of dangerous built-in '__import__' detected via AST analysis."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "libs\\partners\\openai\\tests\\unit_tests\\chat_models\\test_gateway_headers.py",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "python-unsafe-pickle",
+      "severity": "CRITICAL",
+      "file": "libs\\partners\\typesafe\\tests\\unit_tests\\test_errors.py",
+      "line": 211,
+      "message": "Use of unsafe 'pickle.loads' detected."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "libs\\partners\\xai\\tests\\unit_tests\\test_chat_models.py",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    }
+  ],
+  "audited_at_utc": "2026-12-18T11:33:17Z",
+  "attestation_sha256": "09ddddc1a35b12caae6c51432a0de19751cfaabc42ca1550d82a007d6cb57356"
+}

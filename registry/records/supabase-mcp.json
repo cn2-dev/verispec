@@ -1,0 +1,56 @@
+{
+  "id": "supabase-mcp",
+  "name": "Supabase MCP Server",
+  "artifact_type": "mcp-server",
+  "repo_url": "https://github.com/supabase/mcp",
+  "commit_sha": "HEAD",
+  "spec_version": "2026-07-mcp",
+  "security_score": 40,
+  "trust_tier": "UNTRUSTED",
+  "severity_counts": {
+    "CRITICAL": 0,
+    "HIGH": 2,
+    "MEDIUM": 2,
+    "LOW": 0
+  },
+  "checks_passed": [
+    "manifest-package-metadata-present",
+    "no-prompt-or-shell-injection"
+  ],
+  "risk_flags": [
+    "hardcoded-api-secret",
+    "unpinned-npm-dependency"
+  ],
+  "findings": [
+    {
+      "rule_id": "unpinned-npm-dependency",
+      "severity": "MEDIUM",
+      "file": "package.json",
+      "line": 1,
+      "message": "Unpinned NPM dependency 'pkg-pr-new': '^0.0.68'."
+    },
+    {
+      "rule_id": "unpinned-npm-dependency",
+      "severity": "MEDIUM",
+      "file": "package.json",
+      "line": 1,
+      "message": "Unpinned NPM dependency 'openapi-typescript-helpers': '^0.0.15'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "packages\\mcp-server-supabase\\dev\\mock-api.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    },
+    {
+      "rule_id": "hardcoded-api-secret",
+      "severity": "HIGH",
+      "file": "packages\\mcp-server-supabase\\test\\mocks.ts",
+      "line": 1,
+      "message": "Matched secret pattern 'hardcoded-api-secret'."
+    }
+  ],
+  "audited_at_utc": "2026-12-18T11:24:51Z",
+  "attestation_sha256": "4af6813fde15402688c8914c2968e1e7f1fe53f79e7a46ac6baf0dede40cfd16"
+}
